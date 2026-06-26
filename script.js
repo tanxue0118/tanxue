@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', function() {
+    initLoadingScreen();
     initAnnouncement();
     initGitHubEnhancement();
     initGeekCommand();
@@ -23,6 +24,21 @@ function initAnnouncement() {
         .catch(function() {
             contentEl.textContent = '最近在维护 Android / Magisk 方向项目。';
         });
+}
+
+function initLoadingScreen() {
+    var loadingScreen = document.getElementById('loading-screen');
+    if (!loadingScreen) return;
+
+    window.addEventListener('load', function() {
+        setTimeout(function() {
+            loadingScreen.classList.add('hidden');
+        }, 500);
+    });
+
+    setTimeout(function() {
+        loadingScreen.classList.add('hidden');
+    }, 3000);
 }
 
 function initGitHubEnhancement() {
